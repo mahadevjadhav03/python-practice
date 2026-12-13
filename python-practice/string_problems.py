@@ -124,11 +124,78 @@ def anagram(str1 , str2):
     else :
         output3 = lst[1]
 
-    return f"{output1} \n {output2} \n {output3}"
+    # method 4 : len function 
+    output4 = ""
+    if len(str1) == len(str2):
+        output4 = lst[0]
+    else :
+        output4 = lst[1]
+
+    return f"{output1} \n {output2} \n {output3} \n {output4}"
 
 print(anagram("mahadev","fwhbda"))
 
 
+# ----------------------------------------------------------------
+
+# 4. non-repeating character
+
+def Non_repeating(word):
+
+    # method 1 : using dictionary
+    dic = {}
+    output1 = ""
+    for char in word :
+        dic[char] = dic.get(char,0)+1
+
+    for char in word :
+        if dic[char] == 1:
+            output1 = char
+            break
+
+    # method 2 : using counter 
+    output2 = ""
+    dic2 = Counter(word)
+    for char in word:
+        if dic2[char] == 1 :
+            output2 = char
+            break
+
+    # method 3 : using list 
+    output3 = ""
+    lst1 = []
+    lst2 = []
+    for char in word :
+        if char not in lst1:
+            lst1.append(char)
+        else :
+            lst2.append(char)
+
+    for char in word :
+        if char in lst1 and char not in lst2:
+            output3 = char
+            break
+
+    # method 4 : using set 
+    output4 = ""
+    seen = set()
+    duplicates = set()
+    for char in word:
+        if char in seen:
+            duplicates.add(char)
+        else:
+            seen.add(char)
+
+    for char in word:
+        if char not in duplicates:
+            output4 = char
+            break
+
+
+    return f"{output1} \n {output2} \n {output3} \n {output4}"
+
+
+print(Non_repeating("mamdev"))
 
 
 
